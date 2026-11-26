@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+.next
+node_modules
+.env
+.env*.local
+*.tsbuildinfo
+Dockerfile
+compose.yaml
+.dockerignore
+README.md

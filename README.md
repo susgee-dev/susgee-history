@@ -19,6 +19,7 @@ format.
 
 - Node.js (version 18 or later)
 - npm (Node Package Manager)
+- Docker (optional, for running in a container)
 
 ## Installation
 
@@ -42,6 +43,33 @@ npm run dev
 ```
 
 The application will be available at (or the port specified in your configuration) `http://localhost:3000`
+
+## Docker
+
+### 1. Clone the Repository
+
+``` bash
+git clone https://github.com/susgee-dev/susgee-history.git
+cd susgee-history
+```
+
+### 2. Configure the Environment
+
+``` bash
+cp example.env .env
+```
+
+Set `HELIX_CLIENT_ID` and optionally `TRACKING_ID`. Add `HOST_PORT` to change the port.
+
+### 3. Start the Container
+
+``` bash
+docker compose up -d --build
+```
+
+The application will be available at `http://localhost:8489` (or the `HOST_PORT` set in your `.env`)
+
+> Note: `TRACKING_ID` is applied at build time, so run `docker compose up -d --build` again after changing it.
 
 ## Usage
 

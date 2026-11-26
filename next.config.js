@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	agentRules: false,
+	output: process.env.NEXT_STANDALONE ? 'standalone' : undefined,
 	images: {
 		remotePatterns: [
 			{ protocol: 'https', hostname: 'static-cdn.jtvnw.net' },

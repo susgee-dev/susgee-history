@@ -1,0 +1,13 @@
+services:
+  history:
+    build:
+      context: .
+      args:
+        TRACKING_ID: ${TRACKING_ID:-}
+    image: susgee-history
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${HOST_PORT:-8489}:8489"

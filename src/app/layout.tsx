@@ -5,7 +5,11 @@ import React from 'react';
 
 import Footer from '@/components/footer';
 import MotionProvider from '@/components/motion-provider';
-import { getSeasonalTheme, SEASONAL_BOOT_SCRIPT } from '@/lib/seasonal-theme';
+import {
+	getSeasonalTheme,
+	SEASONAL_BOOT_SCRIPT,
+	SEASONAL_THEME_SCRIPT
+} from '@/lib/seasonal-theme';
 
 import '@/styles/globals.css';
 
@@ -70,7 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 		>
 			<head>
 				<link rel="stylesheet" href="https://susgee.dev/susgee-theme.css" />
-				<script dangerouslySetInnerHTML={{ __html: SEASONAL_BOOT_SCRIPT }} />
+				<Script id="seasonal-theme" strategy="beforeInteractive">
+					{SEASONAL_THEME_SCRIPT}
+				</Script>
 			</head>
 			<body className="relative flex min-h-dvh flex-col bg-gradient-bg bg-fixed text-ink">
 				<MotionProvider>
@@ -81,6 +87,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 						<Footer />
 					</div>
 				</MotionProvider>
+				<Script id="seasonal-boot" strategy="afterInteractive">
+					{SEASONAL_BOOT_SCRIPT}
+				</Script>
 				{process.env.TRACKING_ID && (
 					<Script
 						defer

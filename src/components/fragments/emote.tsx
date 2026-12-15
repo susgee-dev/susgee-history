@@ -21,6 +21,8 @@ function emotePage(provider: string, id: string) {
 			return `https://betterttv.com/emotes/${id}`;
 		case 'ffz':
 			return `https://www.frankerfacez.com/emoticon/${id}`;
+		case 'jiltv':
+			return `https://jiltv.app/emotes/${id}`;
 		default:
 			return `https://emotes.susgee.dev/emote/${id}`;
 	}

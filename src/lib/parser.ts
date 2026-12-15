@@ -262,6 +262,7 @@ class Parser {
 		const stvEmotes = cosmetics.sevenTv.emotes;
 		const bttvEmotes = cosmetics.betterTtv.emotes;
 		const ffzEmotes = cosmetics.frankerFazeZ.emotes;
+		const jilEmotes = cosmetics.jilTv.emotes;
 
 		const words = message.split(' ');
 		let index = 0;
@@ -321,6 +322,20 @@ class Parser {
 					content: ffzEmote.name,
 					aspectRatio: ffzEmote.aspectRatio,
 					url: ffzEmote.url
+				});
+				continue;
+			}
+
+			const jilEmote = jilEmotes.get(word);
+
+			if (jilEmote) {
+				processed.push({
+					type: 'emote',
+					provider: 'jiltv',
+					id: jilEmote.id,
+					content: jilEmote.name,
+					aspectRatio: jilEmote.aspectRatio,
+					url: jilEmote.url
 				});
 				continue;
 			}

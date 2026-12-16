@@ -56,7 +56,7 @@ class SevenTV extends BaseApi {
 				id: item.id,
 				name: item.alias,
 				aspectRatio: item.emote.aspectRatio,
-				url: `https://cdn.7tv.app/emote/${item.id}/2x.webp`
+				url: `https://cdn.lilb.dev/emote/${item.id}/2x.webp`
 			});
 		}
 
@@ -65,7 +65,7 @@ class SevenTV extends BaseApi {
 				id: item.id,
 				name: item.alias,
 				aspectRatio: item.emote.aspectRatio,
-				url: `https://cdn.7tv.app/emote/${item.id}/2x.webp`
+				url: `https://cdn.lilb.dev/emote/${item.id}/2x.webp`
 			});
 		}
 

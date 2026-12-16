@@ -4,6 +4,7 @@ import sevenTV from '@/lib/api/7tv';
 import betterTTV from '@/lib/api/bttv';
 import frankerFazeZ from '@/lib/api/ffz';
 import helix from '@/lib/api/helix';
+import jilTV from '@/lib/api/jiltv';
 import recentMessages from '@/lib/api/recentMessages';
 import parser from '@/lib/parser';
 import provider from '@/lib/providers';
@@ -67,7 +68,8 @@ export async function fetchLogsData(options: LogsOptions): Promise<ParsedMessage
 			bttvChannelEmotes,
 			bttvGlobalEmotes,
 			ffzChannelEmotes,
-			ffzGlobalEmotes
+			ffzGlobalEmotes,
+			jilEmotes
 		] = await Promise.all([
 			recentMessages.get({
 				channel: channel.toLowerCase(),
@@ -80,7 +82,8 @@ export async function fetchLogsData(options: LogsOptions): Promise<ParsedMessage
 			betterTTV.getChannelEmotes(channelId),
 			betterTTV.getGlobalEmotes(),
 			frankerFazeZ.getChannelEmotes(channelId),
-			frankerFazeZ.getGlobalEmotes()
+			frankerFazeZ.getGlobalEmotes(),
+			jilTV.getEmotes(channelId)
 		]);
 
 		messages = fetchedMessages;
@@ -100,6 +103,9 @@ export async function fetchLogsData(options: LogsOptions): Promise<ParsedMessage
 			},
 			sevenTv: {
 				emotes: stvEmotes
+			},
+			jilTv: {
+				emotes: jilEmotes
 			}
 		};
 	} else if (useUrl) {
@@ -124,6 +130,9 @@ export async function fetchLogsData(options: LogsOptions): Promise<ParsedMessage
 				emotes: new Map()
 			},
 			sevenTv: {
+				emotes: new Map()
+			},
+			jilTv: {
 				emotes: new Map()
 			}
 		};

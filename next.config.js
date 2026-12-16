@@ -7,7 +7,8 @@ const nextConfig = {
 			{ protocol: 'https', hostname: 'static-cdn.jtvnw.net' },
 			{ protocol: 'https', hostname: 'cdn.lilb.dev' },
 			{ protocol: 'https', hostname: 'cdn.frankerfacez.com' },
-			{ protocol: 'https', hostname: 'cdn.betterttv.net' }
+			{ protocol: 'https', hostname: 'cdn.betterttv.net' },
+			{ protocol: 'https', hostname: 'cdn.jiltv.app' }
 		]
 	},
 	allowedDevOrigins: ['192.168.178.100']

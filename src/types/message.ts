@@ -27,6 +27,9 @@ export type Cosmetics = {
 	sevenTv: {
 		emotes: Emotes;
 	};
+	jilTv: {
+		emotes: Emotes;
+	};
 };
 
 export enum MessageTypes {

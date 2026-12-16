@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 			</head>
 			<body className="relative flex min-h-dvh flex-col bg-gradient-bg bg-fixed text-ink">
 				<MotionProvider>
-					<main className="relative z-10 mx-auto w-full max-w-[45rem] flex-1 p-4">
+					<main className="relative z-20 mx-auto w-full max-w-[45rem] flex-1 p-4">
 						{children}
 					</main>
 					<div className="relative z-10">
